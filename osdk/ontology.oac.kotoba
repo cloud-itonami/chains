@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/chains
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.evmchainregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/chains")
+  (:iri-base "https://itonami.cloud/ns/evm-chain-registry#")
+
+  (class :evm-chain-registry/ChainDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:primary-key :evm-chain-registry/entityId)
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/chainId :evm-chain-registry/networkId :evm-chain-registry/name :evm-chain-registry/shortName :evm-chain-registry/chainSymbol :evm-chain-registry/infoUrl])
+    (:invariant "Every ChainDefinition must have a unique chainId and a valid CAIP-2 entityId matching the pattern eip155-{chainId}.")
+    (:meaning "Governs the uniqueness and stability of chain identifiers derived from CAIP-2."))
+
+  (class :evm-chain-registry/RpcEndpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:primary-key :evm-chain-registry/entityId)
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/url :evm-chain-registry/providerName :evm-chain-registry/isPrimary :evm-chain-registry/requiresApiKey])
+    (:invariant "At least one RpcEndpoint with isPrimary=true must exist for every ChainDefinition.")
+    (:meaning "Ensures RPC endpoints are reachable and properly categorized."))
+
+  (class :evm-chain-registry/ExplorerRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:primary-key :evm-chain-registry/entityId)
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/explorerName :evm-chain-registry/explorerUrl :evm-chain-registry/explorerIcon :evm-chain-registry/standard])
+    (:invariant "NativeCurrency.decimals must be between 0 and 36 inclusive.")
+    (:meaning "Validates native currency decimal configuration."))
+
+  (class :evm-chain-registry/NativeCurrency
+    (:extends [:kotoba/Resource])
+    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:primary-key :evm-chain-registry/entityId)
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/currencyName :evm-chain-registry/currencySymbol :evm-chain-registry/decimals])
+    (:invariant "A ChainFeature with isEnabled=true must reference a valid EIP name pattern (EIP followed by digits).")
+    (:meaning "Controls which EIP features are active on a chain."))
+
+  (class :evm-chain-registry/ChainFeature
+    (:extends [:kotoba/Resource])
+    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:primary-key :evm-chain-registry/entityId)
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/featureName :evm-chain-registry/isEnabled :evm-chain-registry/statusLabel])
+    (:invariant "Every IconAsset must have a non-empty ipfsUrl and positive width and height values.")
+    (:meaning "Guarantees icon assets are well-formed and referenced correctly."))
+
+  (class :evm-chain-registry/IconAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:primary-key :evm-chain-registry/entityId)
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/iconName :evm-chain-registry/ipfsUrl :evm-chain-registry/width :evm-chain-registry/height])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An icon JSON file stored in _data/icons used by chains and explorers for visual identification."))
+
+  (relation :evm-chain-registry/chainHasRpcEndpoint
+    (:from :evm-chain-registry/ChainDefinition)
+    (:to :evm-chain-registry/RpcEndpoint)
+    (:foreign-key :evm-chain-registry/entityId))
+
+  (relation :evm-chain-registry/chainHasExplorer
+    (:from :evm-chain-registry/ChainDefinition)
+    (:to :evm-chain-registry/ExplorerRecord)
+    (:foreign-key :evm-chain-registry/entityId))
+
+  (relation :evm-chain-registry/chainHasNativeCurrency
+    (:from :evm-chain-registry/ChainDefinition)
+    (:to :evm-chain-registry/NativeCurrency)
+    (:foreign-key :evm-chain-registry/entityId))
+
+  (relation :evm-chain-registry/chainHasFeature
+    (:from :evm-chain-registry/ChainDefinition)
+    (:to :evm-chain-registry/ChainFeature)
+    (:foreign-key :evm-chain-registry/entityId))
+
+  (relation :evm-chain-registry/iconReferencedBy
+    (:from :evm-chain-registry/IconAsset)
+    (:to :evm-chain-registry/ChainDefinition)
+    (:foreign-key :evm-chain-registry/entityId))
+
+  (action :evm-chain-registry/register-chain-definition
+    (:target :evm-chain-registry/ChainDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a chain definition record from a CAIP-2 JSON file in _data/chains."))
+
+  (action :evm-chain-registry/promote-rpc-endpoint
+    (:target :evm-chain-registry/RpcEndpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an RPC endpoint as the primary endpoint for its associated chain."))
+
+  (action :evm-chain-registry/deprecate-explorer
+    (:target :evm-chain-registry/ExplorerRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a block explorer as deprecated and no longer recommended for use."))
+
+  (action :evm-chain-registry/enable-chain-feature
+    (:target :evm-chain-registry/ChainFeature)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate an EIP feature flag on a chain definition."))
+
+  (action :evm-chain-registry/upload-icon-asset
+    (:target :evm-chain-registry/IconAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new icon JSON file in _data/icons with IPFS reference and dimensions."))
+
+)
