@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/chains")
   (:iri-base "https://itonami.cloud/ns/evm-chain-registry#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :evm-chain-registry/ChainDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :evm-chain-registry/entityId)
     (:required [:evm-chain-registry/entityId :evm-chain-registry/chainId :evm-chain-registry/networkId :evm-chain-registry/name :evm-chain-registry/shortName :evm-chain-registry/chainSymbol :evm-chain-registry/infoUrl])
-    (:invariant "Every ChainDefinition must have a unique chainId and a valid CAIP-2 entityId matching the pattern eip155-{chainId}.")
-    (:meaning "Governs the uniqueness and stability of chain identifiers derived from CAIP-2."))
+    (:invariant "Every ChainDefinition must have a unique chainId and a non-empty name; no two ChainDefinitions may share the same chainId.")
+    (:meaning "Establishes the canonical identity of an EVM network via its CAIP-2 chain ID and numeric chainId."))
 
   (class :evm-chain-registry/RpcEndpoint
     (:extends [:kotoba/Resource])
-    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :evm-chain-registry/entityId)
-    (:required [:evm-chain-registry/entityId :evm-chain-registry/url :evm-chain-registry/providerName :evm-chain-registry/isPrimary :evm-chain-registry/requiresApiKey])
-    (:invariant "At least one RpcEndpoint with isPrimary=true must exist for every ChainDefinition.")
-    (:meaning "Ensures RPC endpoints are reachable and properly categorized."))
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/url :evm-chain-registry/providerName :evm-chain-registry/isPrimary :evm-chain-registry/requiresApiKey :evm-chain-registry/rateLimitTier])
+    (:invariant "At least one RpcEndpoint with isPrimary=true must exist for each ChainDefinition; endpoints requiring API keys must have requiresApiKey=true")
+    (:meaning "Governs the operational status and accessibility of RPC endpoints associated with a chain."))
 
-  (class :evm-chain-registry/ExplorerRecord
+  (class :evm-chain-registry/ExplorerIntegration
     (:extends [:kotoba/Resource])
-    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :evm-chain-registry/entityId)
-    (:required [:evm-chain-registry/entityId :evm-chain-registry/explorerName :evm-chain-registry/explorerUrl :evm-chain-registry/explorerIcon :evm-chain-registry/standard])
-    (:invariant "NativeCurrency.decimals must be between 0 and 36 inclusive.")
-    (:meaning "Validates native currency decimal configuration."))
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/explorerName :evm-chain-registry/explorerUrl :evm-chain-registry/explorerIcon :evm-chain-registry/standard :evm-chain-registry/isActive])
+    (:invariant "Each ExplorerIntegration must have a valid explorerUrl matching HTTPS and a standard field conforming to EIP3091 or later.")
+    (:meaning "Ensures that explorer integrations follow EIP-3091 standards and maintain valid URLs."))
 
   (class :evm-chain-registry/NativeCurrency
     (:extends [:kotoba/Resource])
-    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :evm-chain-registry/entityId)
-    (:required [:evm-chain-registry/entityId :evm-chain-registry/currencyName :evm-chain-registry/currencySymbol :evm-chain-registry/decimals])
-    (:invariant "A ChainFeature with isEnabled=true must reference a valid EIP name pattern (EIP followed by digits).")
-    (:meaning "Controls which EIP features are active on a chain."))
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/currencyName :evm-chain-registry/currencySymbol :evm-chain-registry/decimals :evm-chain-registry/isStable])
+    (:invariant "The decimals property on NativeCurrency must be a non-negative integer between 0 and 18 inclusive.")
+    (:meaning "Enforces correct decimal precision for the native currency of each chain."))
 
   (class :evm-chain-registry/ChainFeature
     (:extends [:kotoba/Resource])
-    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :evm-chain-registry/entityId)
-    (:required [:evm-chain-registry/entityId :evm-chain-registry/featureName :evm-chain-registry/isEnabled :evm-chain-registry/statusLabel])
-    (:invariant "Every IconAsset must have a non-empty ipfsUrl and positive width and height values.")
-    (:meaning "Guarantees icon assets are well-formed and referenced correctly."))
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/featureName :evm-chain-registry/isEnabled :evm-chain-registry/activationBlock :evm-chain-registry/specUrl])
+    (:invariant "A ChainValidationRecord cannot be linked to a ChainDefinition unless the validationDigest matches the current definition hash.")
+    (:meaning "Binds a ChainValidationRecord to a specific ChainDefinition via the validationDigest shared property type."))
 
-  (class :evm-chain-registry/IconAsset
+  (class :evm-chain-registry/ChainValidationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:evm-chain-registry/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :evm-chain-registry/entityId)
-    (:required [:evm-chain-registry/entityId :evm-chain-registry/iconName :evm-chain-registry/ipfsUrl :evm-chain-registry/width :evm-chain-registry/height])
+    (:required [:evm-chain-registry/entityId :evm-chain-registry/isValid :evm-chain-registry/errorCount :evm-chain-registry/warningCount :evm-chain-registry/validatedAt :evm-chain-registry/validatorVersion])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An icon JSON file stored in _data/icons used by chains and explorers for visual identification."))
+    (:meaning "A validation pass result for a chain definition, ensuring schema and data integrity."))
 
-  (relation :evm-chain-registry/chainHasRpcEndpoint
+  (relation :evm-chain-registry/hasRpcEndpoint
     (:from :evm-chain-registry/ChainDefinition)
     (:to :evm-chain-registry/RpcEndpoint)
     (:foreign-key :evm-chain-registry/entityId))
 
-  (relation :evm-chain-registry/chainHasExplorer
+  (relation :evm-chain-registry/hasExplorer
     (:from :evm-chain-registry/ChainDefinition)
-    (:to :evm-chain-registry/ExplorerRecord)
+    (:to :evm-chain-registry/ExplorerIntegration)
     (:foreign-key :evm-chain-registry/entityId))
 
-  (relation :evm-chain-registry/chainHasNativeCurrency
+  (relation :evm-chain-registry/hasNativeCurrency
     (:from :evm-chain-registry/ChainDefinition)
     (:to :evm-chain-registry/NativeCurrency)
     (:foreign-key :evm-chain-registry/entityId))
 
-  (relation :evm-chain-registry/chainHasFeature
+  (relation :evm-chain-registry/supportsFeature
     (:from :evm-chain-registry/ChainDefinition)
     (:to :evm-chain-registry/ChainFeature)
     (:foreign-key :evm-chain-registry/entityId))
 
-  (relation :evm-chain-registry/iconReferencedBy
-    (:from :evm-chain-registry/IconAsset)
-    (:to :evm-chain-registry/ChainDefinition)
+  (relation :evm-chain-registry/validatedBy
+    (:from :evm-chain-registry/ChainDefinition)
+    (:to :evm-chain-registry/ChainValidationRecord)
     (:foreign-key :evm-chain-registry/entityId))
+
+  (cross-relation :evm-chain-registry/evmChainRegistryToRepositoryAnchor
+    (:from :evm-chain-registry/ChainDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :evm-chain-registry/repositoryAnchorId))
+
+  (cross-relation :evm-chain-registry/evmChainRegistryToCanonicalParent
+    (:from :evm-chain-registry/ChainDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :evm-chain-registry/canonicalTargetId))
 
   (action :evm-chain-registry/register-chain-definition
     (:target :evm-chain-registry/ChainDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or update a chain definition record from a CAIP-2 JSON file in _data/chains."))
+    (:meaning "Creates a new ChainDefinition object from a CAIP-2 encoded JSON file in the _data/chains directory."))
 
-  (action :evm-chain-registry/promote-rpc-endpoint
-    (:target :evm-chain-registry/RpcEndpoint)
+  (action :evm-chain-registry/validate-chain-integrity
+    (:target :evm-chain-registry/ChainValidationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark an RPC endpoint as the primary endpoint for its associated chain."))
+    (:meaning "Runs schema and data validation against a ChainDefinition, producing a ChainValidationRecord with pass/fail status."))
 
-  (action :evm-chain-registry/deprecate-explorer
-    (:target :evm-chain-registry/ExplorerRecord)
+  (action :evm-chain-registry/promote-chain-to-active
+    (:target :evm-chain-registry/ChainDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Flag a block explorer as deprecated and no longer recommended for use."))
+    (:meaning "Marks a ChainDefinition as active for downstream consumers by setting isTestnet to false and requiring a passing validation record."))
 
-  (action :evm-chain-registry/enable-chain-feature
-    (:target :evm-chain-registry/ChainFeature)
+  (action :evm-chain-registry/deprecate-explorer-integration
+    (:target :evm-chain-registry/ExplorerIntegration)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activate an EIP feature flag on a chain definition."))
+    (:meaning "Sets isActive to false on an ExplorerIntegration when the explorer is no longer operational."))
 
-  (action :evm-chain-registry/upload-icon-asset
-    (:target :evm-chain-registry/IconAsset)
+  (action :evm-chain-registry/update-native-currency-decimals
+    (:target :evm-chain-registry/NativeCurrency)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new icon JSON file in _data/icons with IPFS reference and dimensions."))
+    (:meaning "Modifies the decimals property on a NativeCurrency object when a chain undergoes a protocol upgrade."))
 
 )

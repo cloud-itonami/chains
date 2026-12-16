@@ -1,5 +1,5 @@
-export { deprecateExplorer } from './actions/deprecateExplorer.js';
-export { enableChainFeature } from './actions/enableChainFeature.js';
-export { promoteRpcEndpoint } from './actions/promoteRpcEndpoint.js';
+export { deprecateExplorerIntegration } from './actions/deprecateExplorerIntegration.js';
+export { promoteChainToActive } from './actions/promoteChainToActive.js';
 export { registerChainDefinition } from './actions/registerChainDefinition.js';
-export { uploadIconAsset } from './actions/uploadIconAsset.js';
+export { updateNativeCurrencyDecimals } from './actions/updateNativeCurrencyDecimals.js';
+export { validateChainIntegrity } from './actions/validateChainIntegrity.js';

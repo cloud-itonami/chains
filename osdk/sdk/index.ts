@@ -1,9 +1,9 @@
 export {
-  deprecateExplorer,
-  enableChainFeature,
-  promoteRpcEndpoint,
+  deprecateExplorerIntegration,
+  promoteChainToActive,
   registerChainDefinition,
-  uploadIconAsset,
+  updateNativeCurrencyDecimals,
+  validateChainIntegrity,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -13,9 +13,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ChainDefinition,
   ChainFeature,
-  ExplorerRecord,
-  IconAsset,
+  ChainValidationRecord,
+  ExplorerIntegration,
+  RepositoryAnchor,
   NativeCurrency,
+  SekaiShushuDomain,
   RpcEndpoint,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

@@ -1,16 +1,25 @@
 {
   "actionTypes": {
-    "deprecate-explorer": {
-      "apiName": "deprecate-explorer",
-      "description": "Flag a block explorer as deprecated and no longer recommended for use.",
-      "displayName": "Deprecate Explorer",
+    "deprecate-explorer-integration": {
+      "apiName": "deprecate-explorer-integration",
+      "description": "Sets isActive to false on an ExplorerIntegration when the explorer is no longer operational.",
+      "displayName": "Deprecate Explorer Integration",
       "operations": [
         {
-          "objectTypeApiName": "ExplorerRecord",
+          "objectTypeApiName": "ExplorerIntegration",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -127,6 +136,33 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "standard": {
           "dataType": {
             "type": "string"
@@ -155,320 +191,13 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.deprecate-explorer",
+      "rid": "ri.action.deprecate-explorer-integration",
       "status": "ACTIVE"
     },
-    "enable-chain-feature": {
-      "apiName": "enable-chain-feature",
-      "description": "Activate an EIP feature flag on a chain definition.",
-      "displayName": "Enable Chain Feature",
-      "operations": [
-        {
-          "objectTypeApiName": "ChainFeature",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "featureName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FeatureName",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnabled",
-          "required": true,
-          "typeClasses": []
-        },
-        "statusLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StatusLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.enable-chain-feature",
-      "status": "ACTIVE"
-    },
-    "promote-rpc-endpoint": {
-      "apiName": "promote-rpc-endpoint",
-      "description": "Mark an RPC endpoint as the primary endpoint for its associated chain.",
-      "displayName": "Promote RPC Endpoint",
-      "operations": [
-        {
-          "objectTypeApiName": "RpcEndpoint",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isPrimary": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPrimary",
-          "required": true,
-          "typeClasses": []
-        },
-        "providerName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProviderName",
-          "required": true,
-          "typeClasses": []
-        },
-        "requiresApiKey": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RequiresApiKey",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "url": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Url",
-          "required": true,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.promote-rpc-endpoint",
-      "status": "ACTIVE"
-    },
-    "register-chain-definition": {
-      "apiName": "register-chain-definition",
-      "description": "Create or update a chain definition record from a CAIP-2 JSON file in _data/chains.",
-      "displayName": "Register Chain Definition",
+    "promote-chain-to-active": {
+      "apiName": "promote-chain-to-active",
+      "description": "Marks a ChainDefinition as active for downstream consumers by setting isTestnet to false and requiring a passing validation record.",
+      "displayName": "Promote Chain to Active",
       "operations": [
         {
           "objectTypeApiName": "ChainDefinition",
@@ -476,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chainId": {
           "dataType": {
             "type": "integer"
@@ -610,6 +348,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "shortName": {
           "dataType": {
             "type": "string"
@@ -638,20 +394,47 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-chain-definition",
+      "rid": "ri.action.promote-chain-to-active",
       "status": "ACTIVE"
     },
-    "upload-icon-asset": {
-      "apiName": "upload-icon-asset",
-      "description": "Register a new icon JSON file in _data/icons with IPFS reference and dimensions.",
-      "displayName": "Upload Icon Asset",
+    "register-chain-definition": {
+      "apiName": "register-chain-definition",
+      "description": "Creates a new ChainDefinition object from a CAIP-2 encoded JSON file in the _data/chains directory.",
+      "displayName": "Register Chain Definition",
       "operations": [
         {
-          "objectTypeApiName": "IconAsset",
+          "objectTypeApiName": "ChainDefinition",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chainId": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ChainId",
+          "required": true,
+          "typeClasses": []
+        },
+        "chainSymbol": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChainSymbol",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -741,31 +524,58 @@
             }
           }
         },
-        "height": {
+        "infoUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InfoUrl",
+          "required": false,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": true,
+          "typeClasses": []
+        },
+        "networkId": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "Height",
+          "displayName": "NetworkId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "iconName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IconName",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "ipfsUrl": {
+        "shortName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IpfsUrl",
-          "required": true,
+          "displayName": "ShortName",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -785,134 +595,496 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-chain-definition",
+      "status": "ACTIVE"
+    },
+    "update-native-currency-decimals": {
+      "apiName": "update-native-currency-decimals",
+      "description": "Modifies the decimals property on a NativeCurrency object when a chain undergoes a protocol upgrade.",
+      "displayName": "Update Native Currency Decimals",
+      "operations": [
+        {
+          "objectTypeApiName": "NativeCurrency",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
         },
-        "width": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currencyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrencyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "currencySymbol": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrencySymbol",
+          "required": true,
+          "typeClasses": []
+        },
+        "decimals": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "Width",
+          "displayName": "Decimals",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isStable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsStable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.upload-icon-asset",
+      "rid": "ri.action.update-native-currency-decimals",
+      "status": "ACTIVE"
+    },
+    "validate-chain-integrity": {
+      "apiName": "validate-chain-integrity",
+      "description": "Runs schema and data validation against a ChainDefinition, producing a ChainValidationRecord with pass/fail status.",
+      "displayName": "Validate Chain Integrity",
+      "operations": [
+        {
+          "objectTypeApiName": "ChainValidationRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "errorCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ErrorCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsValid",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "validatorVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidatorVersion",
+          "required": false,
+          "typeClasses": []
+        },
+        "warningCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WarningCount",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.validate-chain-integrity",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/chains under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ChainDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -924,7 +1096,7 @@
           "apiName": "rpcEndpoints",
           "cardinality": "MANY",
           "displayName": "rpcEndpoints",
-          "linkTypeRid": "ri.ChainDefinition.chain-has-rpc-endpoint.RpcEndpoint",
+          "linkTypeRid": "ri.ChainDefinition.has-rpc-endpoint.RpcEndpoint",
           "objectTypeApiName": "RpcEndpoint",
           "status": "ACTIVE"
         },
@@ -932,15 +1104,15 @@
           "apiName": "explorers",
           "cardinality": "MANY",
           "displayName": "explorers",
-          "linkTypeRid": "ri.ChainDefinition.chain-has-explorer.ExplorerRecord",
-          "objectTypeApiName": "ExplorerRecord",
+          "linkTypeRid": "ri.ChainDefinition.has-explorer.ExplorerIntegration",
+          "objectTypeApiName": "ExplorerIntegration",
           "status": "ACTIVE"
         },
         {
           "apiName": "nativeCurrency",
           "cardinality": "MANY",
           "displayName": "nativeCurrency",
-          "linkTypeRid": "ri.ChainDefinition.chain-has-native-currency.NativeCurrency",
+          "linkTypeRid": "ri.ChainDefinition.has-native-currency.NativeCurrency",
           "objectTypeApiName": "NativeCurrency",
           "status": "ACTIVE"
         },
@@ -948,17 +1120,34 @@
           "apiName": "features",
           "cardinality": "MANY",
           "displayName": "features",
-          "linkTypeRid": "ri.ChainDefinition.chain-has-feature.ChainFeature",
+          "linkTypeRid": "ri.ChainDefinition.supports-feature.ChainFeature",
           "objectTypeApiName": "ChainFeature",
           "status": "ACTIVE"
         },
         {
-          "apiName": "iconAsset",
+          "apiName": "validationRecords",
+          "cardinality": "MANY",
+          "displayName": "validationRecords",
+          "linkTypeRid": "ri.ChainDefinition.validated-by.ChainValidationRecord",
+          "objectTypeApiName": "ChainValidationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "iconAsset",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IconAsset.icon-referenced-by.ChainDefinition",
-          "objectTypeApiName": "IconAsset",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.evm-chain-registry-to-repository-anchor.ChainDefinition",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.evm-chain-registry-to-canonical-parent.ChainDefinition",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -966,7 +1155,7 @@
         "aliases": [],
         "apiName": "ChainDefinition",
         "datasources": [],
-        "description": "An EVM-compatible blockchain network definition file stored under _data/chains, identified by its CAIP-2 chain ID.",
+        "description": "An EVM-compatible blockchain network as defined in the _data/chains directory, identified by its CAIP-2 chain ID.",
         "displayName": "Chain Definition",
         "icon": {
           "color": "#2D72D2",
@@ -976,6 +1165,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChainDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chainId": {
             "dataType": {
               "type": "integer"
@@ -1096,6 +1297,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChainDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChainDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "shortName": {
             "dataType": {
               "type": "string"
@@ -1142,7 +1367,7 @@
     "ChainFeature": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1155,7 +1380,7 @@
           "cardinality": "ONE",
           "displayName": "chainDefinition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChainDefinition.chain-has-feature.ChainFeature",
+          "linkTypeRid": "ri.ChainDefinition.supports-feature.ChainFeature",
           "objectTypeApiName": "ChainDefinition",
           "status": "ACTIVE"
         }
@@ -1164,7 +1389,7 @@
         "aliases": [],
         "apiName": "ChainFeature",
         "datasources": [],
-        "description": "An EIP feature flag enabled on a chain (e.g. EIP155, EIP1559, EIP2930).",
+        "description": "An EIP or protocol feature enabled on a specific chain (e.g., EIP155, EIP1559).",
         "displayName": "Chain Feature",
         "icon": {
           "color": "#2D72D2",
@@ -1174,6 +1399,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activationBlock": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActivationBlock",
+            "rid": "ri.ChainFeature.activationBlock",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChainFeature.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1258,12 +1507,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "statusLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StatusLabel",
-            "rid": "ri.ChainFeature.statusLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChainFeature.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChainFeature.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpecUrl",
+            "rid": "ri.ChainFeature.specUrl",
             "status": {
               "type": "active"
             },
@@ -1301,10 +1574,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ExplorerRecord": {
+    "ChainValidationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1317,17 +1590,17 @@
           "cardinality": "ONE",
           "displayName": "chainDefinition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChainDefinition.chain-has-explorer.ExplorerRecord",
+          "linkTypeRid": "ri.ChainDefinition.validated-by.ChainValidationRecord",
           "objectTypeApiName": "ChainDefinition",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ExplorerRecord",
+        "apiName": "ChainValidationRecord",
         "datasources": [],
-        "description": "A block explorer entry associated with a chain, conforming to EIP-3091 standard.",
-        "displayName": "Block Explorer",
+        "description": "A validation pass result for a chain definition, ensuring schema and data integrity.",
+        "displayName": "Chain Validation Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1336,12 +1609,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChainValidationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ExplorerRecord.createdAt",
+            "rid": "ri.ChainValidationRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -1353,7 +1638,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ExplorerRecord.egressPermitted",
+            "rid": "ri.ChainValidationRecord.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1365,7 +1650,19 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.ExplorerRecord.entityId",
+            "rid": "ri.ChainValidationRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "errorCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ErrorCount",
+            "rid": "ri.ChainValidationRecord.errorCount",
             "status": {
               "type": "active"
             },
@@ -1377,7 +1674,217 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ExplorerRecord.executionMode",
+            "rid": "ri.ChainValidationRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ChainValidationRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isValid": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsValid",
+            "rid": "ri.ChainValidationRecord.isValid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChainValidationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChainValidationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ChainValidationRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidatedAt",
+            "rid": "ri.ChainValidationRecord.validatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ChainValidationRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validatorVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidatorVersion",
+            "rid": "ri.ChainValidationRecord.validatorVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "warningCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WarningCount",
+            "rid": "ri.ChainValidationRecord.warningCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ChainValidationRecord",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ExplorerIntegration": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "chainDefinition",
+          "cardinality": "ONE",
+          "displayName": "chainDefinition",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ChainDefinition.has-explorer.ExplorerIntegration",
+          "objectTypeApiName": "ChainDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ExplorerIntegration",
+        "datasources": [],
+        "description": "A block explorer linked to a chain, conforming to EIP-3091 standards.",
+        "displayName": "Explorer Integration",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExplorerIntegration.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ExplorerIntegration.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ExplorerIntegration.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ExplorerIntegration.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ExplorerIntegration.executionMode",
             "status": {
               "type": "active"
             },
@@ -1389,7 +1896,7 @@
               "type": "string"
             },
             "displayName": "ExplorerIcon",
-            "rid": "ri.ExplorerRecord.explorerIcon",
+            "rid": "ri.ExplorerIntegration.explorerIcon",
             "status": {
               "type": "active"
             },
@@ -1401,7 +1908,7 @@
               "type": "string"
             },
             "displayName": "ExplorerName",
-            "rid": "ri.ExplorerRecord.explorerName",
+            "rid": "ri.ExplorerIntegration.explorerName",
             "status": {
               "type": "active"
             },
@@ -1413,7 +1920,7 @@
               "type": "string"
             },
             "displayName": "ExplorerUrl",
-            "rid": "ri.ExplorerRecord.explorerUrl",
+            "rid": "ri.ExplorerIntegration.explorerUrl",
             "status": {
               "type": "active"
             },
@@ -1425,7 +1932,43 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ExplorerRecord.governanceStatus",
+            "rid": "ri.ExplorerIntegration.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ExplorerIntegration.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExplorerIntegration.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExplorerIntegration.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1437,7 +1980,7 @@
               "type": "string"
             },
             "displayName": "Standard",
-            "rid": "ri.ExplorerRecord.standard",
+            "rid": "ri.ExplorerIntegration.standard",
             "status": {
               "type": "active"
             },
@@ -1449,7 +1992,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ExplorerRecord.updatedAt",
+            "rid": "ri.ExplorerIntegration.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1461,7 +2004,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ExplorerRecord.validationDigest",
+            "rid": "ri.ExplorerIntegration.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1469,180 +2012,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ExplorerRecord",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "IconAsset": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "referencingChains",
-          "cardinality": "MANY",
-          "displayName": "referencingChains",
-          "linkTypeRid": "ri.IconAsset.icon-referenced-by.ChainDefinition",
-          "objectTypeApiName": "ChainDefinition",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "IconAsset",
-        "datasources": [],
-        "description": "An icon JSON file stored in _data/icons used by chains and explorers for visual identification.",
-        "displayName": "Icon Asset",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.IconAsset.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.IconAsset.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.IconAsset.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.IconAsset.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.IconAsset.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "height": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Height",
-            "rid": "ri.IconAsset.height",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "iconName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IconName",
-            "rid": "ri.IconAsset.iconName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ipfsUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IpfsUrl",
-            "rid": "ri.IconAsset.ipfsUrl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.IconAsset.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.IconAsset.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "width": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Width",
-            "rid": "ri.IconAsset.width",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.IconAsset",
+        "rid": "ri.ExplorerIntegration",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1651,7 +2021,7 @@
     "NativeCurrency": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1660,11 +2030,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "chainDefinition",
+          "apiName": "chainDefinitions",
           "cardinality": "ONE",
-          "displayName": "chainDefinition",
+          "displayName": "chainDefinitions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChainDefinition.chain-has-native-currency.NativeCurrency",
+          "linkTypeRid": "ri.ChainDefinition.has-native-currency.NativeCurrency",
           "objectTypeApiName": "ChainDefinition",
           "status": "ACTIVE"
         }
@@ -1673,7 +2043,7 @@
         "aliases": [],
         "apiName": "NativeCurrency",
         "datasources": [],
-        "description": "The native gas token of an EVM chain including its symbol and decimal precision.",
+        "description": "The native gas token of an EVM chain, including its symbol and decimal precision.",
         "displayName": "Native Currency",
         "icon": {
           "color": "#2D72D2",
@@ -1683,6 +2053,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NativeCurrency.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1779,6 +2161,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isStable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStable",
+            "rid": "ri.NativeCurrency.isStable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NativeCurrency.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NativeCurrency.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1813,7 +2231,7 @@
     "RpcEndpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1826,7 +2244,7 @@
           "cardinality": "ONE",
           "displayName": "chainDefinition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChainDefinition.chain-has-rpc-endpoint.RpcEndpoint",
+          "linkTypeRid": "ri.ChainDefinition.has-rpc-endpoint.RpcEndpoint",
           "objectTypeApiName": "ChainDefinition",
           "status": "ACTIVE"
         }
@@ -1845,6 +2263,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RpcEndpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1917,12 +2347,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RpcEndpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "providerName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ProviderName",
             "rid": "ri.RpcEndpoint.providerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rateLimitTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RateLimitTier",
+            "rid": "ri.RpcEndpoint.rateLimitTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RpcEndpoint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1983,54 +2449,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "evmChainRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "evmChainRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.evm-chain-registry-to-repository-anchor.ChainDefinition",
+          "objectTypeApiName": "ChainDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "evmChainRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "evmChainRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.evm-chain-registry-to-canonical-parent.ChainDefinition",
+          "objectTypeApiName": "ChainDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiChains",
-    "description": "Ontology for managing EVM-compatible blockchain network definitions, their RPC endpoints, explorers, and native currency metadata as catalogued in the cloud-itonami/chains repository.",
+    "description": "Governed ontology for EVM-compatible blockchain network definitions, explorer integrations, and chain validation workflows sourced from the cloud-itonami/chains repository.",
     "displayName": "EVM Chain Registry Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-chains-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

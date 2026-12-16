@@ -17,6 +17,7 @@ import type {
 
 export namespace NativeCurrency {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currencyName'
     | 'currencySymbol'
@@ -25,14 +26,23 @@ export namespace NativeCurrency {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isStable'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly chainDefinition: $SingleLinkAccessor<ChainDefinition>;
+    readonly chainDefinitions: $SingleLinkAccessor<ChainDefinition>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,6 +94,24 @@ export namespace NativeCurrency {
     /**
      *   property status: active
      *
+     *   display name: 'IsStable'
+     */
+    readonly isStable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -123,7 +151,7 @@ export interface NativeCurrency extends $ObjectTypeDefinition {
     strictProps: NativeCurrency.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NativeCurrency';
-    description: 'The native gas token of an EVM chain including its symbol and decimal precision.';
+    description: 'The native gas token of an EVM chain, including its symbol and decimal precision.';
     displayName: 'Native Currency';
     icon: {
       type: 'blueprint';
@@ -132,18 +160,24 @@ export interface NativeCurrency extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chainDefinition: $ObjectMetadata.Link<ChainDefinition, false>;
+      chainDefinitions: $ObjectMetadata.Link<ChainDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,6 +226,24 @@ export interface NativeCurrency extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsStable'
+       */
+      isStable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

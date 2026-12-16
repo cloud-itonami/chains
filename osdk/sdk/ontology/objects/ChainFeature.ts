@@ -17,6 +17,8 @@ import type {
 
 export namespace ChainFeature {
   export type PropertyKeys =
+    | 'activationBlock'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,7 +26,9 @@ export namespace ChainFeature {
     | 'featureName'
     | 'governanceStatus'
     | 'isEnabled'
-    | 'statusLabel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specUrl'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -33,6 +37,18 @@ export namespace ChainFeature {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivationBlock'
+     */
+    readonly activationBlock: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +94,21 @@ export namespace ChainFeature {
     /**
      *   property status: active
      *
-     *   display name: 'StatusLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly statusLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecUrl'
+     */
+    readonly specUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface ChainFeature extends $ObjectTypeDefinition {
     strictProps: ChainFeature.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChainFeature';
-    description: 'An EIP feature flag enabled on a chain (e.g. EIP155, EIP1559, EIP2930).';
+    description: 'An EIP or protocol feature enabled on a specific chain (e.g., EIP155, EIP1559).';
     displayName: 'Chain Feature';
     icon: {
       type: 'blueprint';
@@ -132,10 +160,10 @@ export interface ChainFeature extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       chainDefinition: $ObjectMetadata.Link<ChainDefinition, false>;
@@ -144,6 +172,18 @@ export interface ChainFeature extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivationBlock'
+       */
+      activationBlock: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +229,21 @@ export interface ChainFeature extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StatusLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecUrl'
+       */
+      specUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

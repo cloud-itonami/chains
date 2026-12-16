@@ -15,25 +15,35 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IconAsset {
+export namespace ChainValidationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'errorCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'height'
-    | 'iconName'
-    | 'ipfsUrl'
+    | 'isValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
+    | 'validatedAt'
     | 'validationDigest'
-    | 'width';
+    | 'validatorVersion'
+    | 'warningCount';
 
   export interface Links {
-    readonly referencingChains: ChainDefinition.ObjectSet;
+    readonly chainDefinition: $SingleLinkAccessor<ChainDefinition>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +65,12 @@ export namespace IconAsset {
     /**
      *   property status: active
      *
+     *   display name: 'ErrorCount'
+     */
+    readonly errorCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,21 +83,21 @@ export namespace IconAsset {
     /**
      *   property status: active
      *
-     *   display name: 'Height'
+     *   display name: 'IsValid'
      */
-    readonly height: $PropType['integer'] | undefined;
+    readonly isValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IconName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iconName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IpfsUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ipfsUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,47 +107,59 @@ export namespace IconAsset {
     /**
      *   property status: active
      *
+     *   display name: 'ValidatedAt'
+     */
+    readonly validatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Width'
+     *   display name: 'ValidatorVersion'
      */
-    readonly width: $PropType['integer'] | undefined;
+    readonly validatorVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WarningCount'
+     */
+    readonly warningCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IconAsset, IconAsset.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ChainValidationRecord, ChainValidationRecord.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IconAsset.Props = keyof IconAsset.Props,
-  > = $Osdk.Instance<IconAsset, OPTIONS, K>;
+    K extends keyof ChainValidationRecord.Props = keyof ChainValidationRecord.Props,
+  > = $Osdk.Instance<ChainValidationRecord, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IconAsset.Props = keyof IconAsset.Props,
+    K extends keyof ChainValidationRecord.Props = keyof ChainValidationRecord.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IconAsset extends $ObjectTypeDefinition {
+export interface ChainValidationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IconAsset';
+  apiName: 'ChainValidationRecord';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IconAsset.ObjectSet;
-    props: IconAsset.Props;
-    linksType: IconAsset.Links;
-    strictProps: IconAsset.StrictProps;
+    objectSet: ChainValidationRecord.ObjectSet;
+    props: ChainValidationRecord.Props;
+    linksType: ChainValidationRecord.Links;
+    strictProps: ChainValidationRecord.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'IconAsset';
-    description: 'An icon JSON file stored in _data/icons used by chains and explorers for visual identification.';
-    displayName: 'Icon Asset';
+    apiName: 'ChainValidationRecord';
+    description: 'A validation pass result for a chain definition, ensuring schema and data integrity.';
+    displayName: 'Chain Validation Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,24 @@ export interface IconAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingChains: $ObjectMetadata.Link<ChainDefinition, true>;
+      chainDefinition: $ObjectMetadata.Link<ChainDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +206,12 @@ export interface IconAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ErrorCount'
+       */
+      errorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,21 +224,21 @@ export interface IconAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Height'
+       *   display name: 'IsValid'
        */
-      height: $PropertyDef<'integer', 'nullable', 'single'>;
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IconName'
+       *   display name: 'OntologyVerificationState'
        */
-      iconName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IpfsUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      ipfsUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,17 +248,29 @@ export interface IconAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ValidatedAt'
+       */
+      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Width'
+       *   display name: 'ValidatorVersion'
        */
-      width: $PropertyDef<'integer', 'nullable', 'single'>;
+      validatorVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WarningCount'
+       */
+      warningCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
-    rid: 'ri.IconAsset';
+    rid: 'ri.ChainValidationRecord';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -226,13 +278,13 @@ export interface IconAsset extends $ObjectTypeDefinition {
   };
 }
 
-export const IconAsset = {
+export const ChainValidationRecord = {
   type: 'object',
-  apiName: 'IconAsset',
+  apiName: 'ChainValidationRecord',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IconAsset',
+    rid: 'ri.ChainValidationRecord',
   },
-} satisfies IconAsset & { internalDoNotUseMetadata: { rid: string } } as IconAsset;
+} satisfies ChainValidationRecord & { internalDoNotUseMetadata: { rid: string } } as ChainValidationRecord;

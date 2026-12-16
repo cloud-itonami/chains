@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace uploadIconAsset {
+export namespace validateChainIntegrity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace uploadIconAsset {
       nullable: false;
       type: 'string';
     };
+    errorCount: {
+      displayName: 'ErrorCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,26 +53,32 @@ export namespace uploadIconAsset {
       nullable: false;
       type: 'string';
     };
-    height: {
-      displayName: 'Height';
+    isValid: {
+      displayName: 'IsValid';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
-    };
-    iconName: {
-      displayName: 'IconName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    ipfsUrl: {
-      displayName: 'IpfsUrl';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validatedAt: {
+      displayName: 'ValidatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -71,8 +89,14 @@ export namespace uploadIconAsset {
       nullable: false;
       type: 'string';
     };
-    width: {
-      displayName: 'Width';
+    validatorVersion: {
+      displayName: 'ValidatorVersion';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    warningCount: {
+      displayName: 'WarningCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -80,96 +104,108 @@ export namespace uploadIconAsset {
   };
 
   /**
-   * Register a new icon JSON file in _data/icons with IPFS reference and dimensions.
+   * Runs schema and data validation against a ChainDefinition, producing a ChainValidationRecord with pass/fail status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly errorCount: ActionParam.PrimitiveType<'integer'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly height?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isValid: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly iconName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ipfsUrl: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly validatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly width: ActionParam.PrimitiveType<'integer'>;
+    readonly validatorVersion?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly warningCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new icon JSON file in _data/icons with IPFS reference and dimensions.
+     * Runs schema and data validation against a ChainDefinition, producing a ChainValidationRecord with pass/fail status.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: uploadIconAsset.Params,
+      args: validateChainIntegrity.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<uploadIconAsset.Params>,
+      args: ReadonlyArray<validateChainIntegrity.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Register a new icon JSON file in _data/icons with IPFS reference and dimensions.
+ * Runs schema and data validation against a ChainDefinition, producing a ChainValidationRecord with pass/fail status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} errorCount
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [height]
- * @param {ActionParam.PrimitiveType<"string">} iconName
- * @param {ActionParam.PrimitiveType<"string">} ipfsUrl
+ * @param {ActionParam.PrimitiveType<"boolean">} isValid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [validatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} width
+ * @param {ActionParam.PrimitiveType<"string">} [validatorVersion]
+ * @param {ActionParam.PrimitiveType<"integer">} warningCount
  */
-export interface uploadIconAsset extends ActionDefinition<uploadIconAsset.Signatures> {
+export interface validateChainIntegrity extends ActionDefinition<validateChainIntegrity.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'uploadIconAsset';
-    description: 'Register a new icon JSON file in _data/icons with IPFS reference and dimensions.';
-    displayName: 'Upload Icon Asset';
+    apiName: 'validateChainIntegrity';
+    description: 'Runs schema and data validation against a ChainDefinition, producing a ChainValidationRecord with pass/fail status.';
+    displayName: 'Validate Chain Integrity';
     modifiedEntities: {
-      IconAsset: {
+      ChainValidationRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: uploadIconAsset.ParamsDefinition;
-    rid: 'ri.action.upload-icon-asset';
+    parameters: validateChainIntegrity.ParamsDefinition;
+    rid: 'ri.action.validate-chain-integrity';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'upload-icon-asset';
+    unsanitizedApiName: 'validate-chain-integrity';
 
-    signatures: uploadIconAsset.Signatures;
+    signatures: validateChainIntegrity.Signatures;
   };
-  apiName: 'uploadIconAsset';
+  apiName: 'validateChainIntegrity';
   type: 'action';
-  unsanitizedApiName: 'upload-icon-asset';
+  unsanitizedApiName: 'validate-chain-integrity';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const uploadIconAsset: uploadIconAsset = {
-  apiName: 'uploadIconAsset',
+export const validateChainIntegrity: validateChainIntegrity = {
+  apiName: 'validateChainIntegrity',
   type: 'action',
-  unsanitizedApiName: 'upload-icon-asset',
+  unsanitizedApiName: 'validate-chain-integrity',
   osdkMetadata: $osdkMetadata,
 };

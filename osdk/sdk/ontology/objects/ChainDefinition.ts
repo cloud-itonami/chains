@@ -2,10 +2,12 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RpcEndpoint } from './RpcEndpoint.js';
-import type { ExplorerRecord } from './ExplorerRecord.js';
+import type { ExplorerIntegration } from './ExplorerIntegration.js';
 import type { NativeCurrency } from './NativeCurrency.js';
 import type { ChainFeature } from './ChainFeature.js';
-import type { IconAsset } from './IconAsset.js';
+import type { ChainValidationRecord } from './ChainValidationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,6 +23,7 @@ import type {
 
 export namespace ChainDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chainId'
     | 'chainSymbol'
     | 'createdAt'
@@ -31,19 +34,29 @@ export namespace ChainDefinition {
     | 'infoUrl'
     | 'name'
     | 'networkId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'shortName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly explorers: ExplorerRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly explorers: ExplorerIntegration.ObjectSet;
     readonly features: ChainFeature.ObjectSet;
-    readonly iconAsset: $SingleLinkAccessor<IconAsset>;
     readonly nativeCurrency: NativeCurrency.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly rpcEndpoints: RpcEndpoint.ObjectSet;
+    readonly validationRecords: ChainValidationRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +120,18 @@ export namespace ChainDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ShortName'
      */
     readonly shortName: $PropType['string'] | undefined;
@@ -152,7 +177,7 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
     strictProps: ChainDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChainDefinition';
-    description: 'An EVM-compatible blockchain network definition file stored under _data/chains, identified by its CAIP-2 chain ID.';
+    description: 'An EVM-compatible blockchain network as defined in the _data/chains directory, identified by its CAIP-2 chain ID.';
     displayName: 'Chain Definition';
     icon: {
       type: 'blueprint';
@@ -161,22 +186,30 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      explorers: $ObjectMetadata.Link<ExplorerRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      explorers: $ObjectMetadata.Link<ExplorerIntegration, true>;
       features: $ObjectMetadata.Link<ChainFeature, true>;
-      iconAsset: $ObjectMetadata.Link<IconAsset, false>;
       nativeCurrency: $ObjectMetadata.Link<NativeCurrency, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       rpcEndpoints: $ObjectMetadata.Link<RpcEndpoint, true>;
+      validationRecords: $ObjectMetadata.Link<ChainValidationRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,6 +270,18 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
        *   display name: 'NetworkId'
        */
       networkId: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
