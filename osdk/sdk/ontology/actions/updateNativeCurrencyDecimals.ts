@@ -8,14 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace promoteRpcEndpoint {
+export namespace updateNativeCurrencyDecimals {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    currencyName: {
+      displayName: 'CurrencyName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    currencySymbol: {
+      displayName: 'CurrencySymbol';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    decimals: {
+      displayName: 'Decimals';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,35 +65,29 @@ export namespace promoteRpcEndpoint {
       nullable: false;
       type: 'string';
     };
-    isPrimary: {
-      displayName: 'IsPrimary';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    providerName: {
-      displayName: 'ProviderName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    requiresApiKey: {
-      displayName: 'RequiresApiKey';
+    isStable: {
+      displayName: 'IsStable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    url: {
-      displayName: 'Url';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -80,10 +98,18 @@ export namespace promoteRpcEndpoint {
   };
 
   /**
-   * Mark an RPC endpoint as the primary endpoint for its associated chain.
+   * Modifies the decimals property on a NativeCurrency object when a chain undergoes a protocol upgrade.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly currencyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly currencySymbol: ActionParam.PrimitiveType<'string'>;
+
+    readonly decimals: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -93,15 +119,13 @@ export namespace promoteRpcEndpoint {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPrimary: ActionParam.PrimitiveType<'boolean'>;
+    readonly isStable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly providerName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresApiKey?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly url: ActionParam.PrimitiveType<'string'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -109,67 +133,70 @@ export namespace promoteRpcEndpoint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an RPC endpoint as the primary endpoint for its associated chain.
+     * Modifies the decimals property on a NativeCurrency object when a chain undergoes a protocol upgrade.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: promoteRpcEndpoint.Params,
+      args: updateNativeCurrencyDecimals.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<promoteRpcEndpoint.Params>,
+      args: ReadonlyArray<updateNativeCurrencyDecimals.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark an RPC endpoint as the primary endpoint for its associated chain.
+ * Modifies the decimals property on a NativeCurrency object when a chain undergoes a protocol upgrade.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} currencyName
+ * @param {ActionParam.PrimitiveType<"string">} currencySymbol
+ * @param {ActionParam.PrimitiveType<"integer">} decimals
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPrimary
- * @param {ActionParam.PrimitiveType<"string">} providerName
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresApiKey]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isStable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} url
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface promoteRpcEndpoint extends ActionDefinition<promoteRpcEndpoint.Signatures> {
+export interface updateNativeCurrencyDecimals extends ActionDefinition<updateNativeCurrencyDecimals.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'promoteRpcEndpoint';
-    description: 'Mark an RPC endpoint as the primary endpoint for its associated chain.';
-    displayName: 'Promote RPC Endpoint';
+    apiName: 'updateNativeCurrencyDecimals';
+    description: 'Modifies the decimals property on a NativeCurrency object when a chain undergoes a protocol upgrade.';
+    displayName: 'Update Native Currency Decimals';
     modifiedEntities: {
-      RpcEndpoint: {
+      NativeCurrency: {
         created: true;
         modified: false;
       };
     };
-    parameters: promoteRpcEndpoint.ParamsDefinition;
-    rid: 'ri.action.promote-rpc-endpoint';
+    parameters: updateNativeCurrencyDecimals.ParamsDefinition;
+    rid: 'ri.action.update-native-currency-decimals';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'promote-rpc-endpoint';
+    unsanitizedApiName: 'update-native-currency-decimals';
 
-    signatures: promoteRpcEndpoint.Signatures;
+    signatures: updateNativeCurrencyDecimals.Signatures;
   };
-  apiName: 'promoteRpcEndpoint';
+  apiName: 'updateNativeCurrencyDecimals';
   type: 'action';
-  unsanitizedApiName: 'promote-rpc-endpoint';
+  unsanitizedApiName: 'update-native-currency-decimals';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const promoteRpcEndpoint: promoteRpcEndpoint = {
-  apiName: 'promoteRpcEndpoint',
+export const updateNativeCurrencyDecimals: updateNativeCurrencyDecimals = {
+  apiName: 'updateNativeCurrencyDecimals',
   type: 'action',
-  unsanitizedApiName: 'promote-rpc-endpoint',
+  unsanitizedApiName: 'update-native-currency-decimals',
   osdkMetadata: $osdkMetadata,
 };

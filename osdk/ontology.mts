@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/chains under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objChainDefinition = defineObject({
   apiName: "ChainDefinition",
   displayName: "Chain Definition",
   pluralDisplayName: "Chain Definitions",
-  description: "An EVM-compatible blockchain network definition file stored under _data/chains, identified by its CAIP-2 chain ID.",
+  description: "An EVM-compatible blockchain network as defined in the _data/chains directory, identified by its CAIP-2 chain ID.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -96,10 +140,13 @@ export const objChainDefinition = defineObject({
     shortName: str(),
     chainSymbol: str(),
     infoUrl: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -119,20 +166,24 @@ export const objRpcEndpoint = defineObject({
     providerName: str(),
     isPrimary: bool(),
     requiresApiKey: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    rateLimitTier: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objExplorerRecord = defineObject({
-  apiName: "ExplorerRecord",
-  displayName: "Block Explorer",
-  pluralDisplayName: "Block Explorers",
-  description: "A block explorer entry associated with a chain, conforming to EIP-3091 standard.",
+export const objExplorerIntegration = defineObject({
+  apiName: "ExplorerIntegration",
+  displayName: "Explorer Integration",
+  pluralDisplayName: "Explorer Integrations",
+  description: "A block explorer linked to a chain, conforming to EIP-3091 standards.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -142,10 +193,14 @@ export const objExplorerRecord = defineObject({
     explorerUrl: str(),
     explorerIcon: str(),
     standard: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,7 +210,7 @@ export const objNativeCurrency = defineObject({
   apiName: "NativeCurrency",
   displayName: "Native Currency",
   pluralDisplayName: "Native Currencys",
-  description: "The native gas token of an EVM chain including its symbol and decimal precision.",
+  description: "The native gas token of an EVM chain, including its symbol and decimal precision.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -164,10 +219,14 @@ export const objNativeCurrency = defineObject({
     currencyName: str(),
     currencySymbol: str(),
     decimals: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isStable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,7 +236,7 @@ export const objChainFeature = defineObject({
   apiName: "ChainFeature",
   displayName: "Chain Feature",
   pluralDisplayName: "Chain Features",
-  description: "An EIP feature flag enabled on a chain (e.g. EIP155, EIP1559, EIP2930).",
+  description: "An EIP or protocol feature enabled on a specific chain (e.g., EIP155, EIP1559).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -185,41 +244,49 @@ export const objChainFeature = defineObject({
     entityId: str(),
     featureName: str(),
     isEnabled: bool(),
-    statusLabel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activationBlock: int(),
+    specUrl: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objIconAsset = defineObject({
-  apiName: "IconAsset",
-  displayName: "Icon Asset",
-  pluralDisplayName: "Icon Assets",
-  description: "An icon JSON file stored in _data/icons used by chains and explorers for visual identification.",
+export const objChainValidationRecord = defineObject({
+  apiName: "ChainValidationRecord",
+  displayName: "Chain Validation Record",
+  pluralDisplayName: "Chain Validation Records",
+  description: "A validation pass result for a chain definition, ensuring schema and data integrity.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    iconName: str(),
-    ipfsUrl: str(),
-    width: int(),
-    height: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isValid: bool(),
+    errorCount: int(),
+    warningCount: int(),
+    validatedAt: ts(),
+    validatorVersion: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkChainHasRpcEndpoint = defineLink({
-  apiName: "chainHasRpcEndpoint",
+export const linkHasRpcEndpoint = defineLink({
+  apiName: "hasRpcEndpoint",
   one: {
     object: objChainDefinition,
     metadata: {
@@ -241,8 +308,8 @@ export const linkChainHasRpcEndpoint = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkChainHasExplorer = defineLink({
-  apiName: "chainHasExplorer",
+export const linkHasExplorer = defineLink({
+  apiName: "hasExplorer",
   one: {
     object: objChainDefinition,
     metadata: {
@@ -253,7 +320,7 @@ export const linkChainHasExplorer = defineLink({
     },
   },
   toMany: {
-    object: objExplorerRecord,
+    object: objExplorerIntegration,
     metadata: {
       apiName: "chainDefinition",
       displayName: "chainDefinition",
@@ -264,8 +331,8 @@ export const linkChainHasExplorer = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkChainHasNativeCurrency = defineLink({
-  apiName: "chainHasNativeCurrency",
+export const linkHasNativeCurrency = defineLink({
+  apiName: "hasNativeCurrency",
   one: {
     object: objChainDefinition,
     metadata: {
@@ -278,17 +345,17 @@ export const linkChainHasNativeCurrency = defineLink({
   toMany: {
     object: objNativeCurrency,
     metadata: {
-      apiName: "chainDefinition",
-      displayName: "chainDefinition",
-      pluralDisplayName: "chainDefinition",
+      apiName: "chainDefinitions",
+      displayName: "chainDefinitions",
+      pluralDisplayName: "chainDefinitions",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkChainHasFeature = defineLink({
-  apiName: "chainHasFeature",
+export const linkSupportsFeature = defineLink({
+  apiName: "supportsFeature",
   one: {
     object: objChainDefinition,
     metadata: {
@@ -310,34 +377,80 @@ export const linkChainHasFeature = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIconReferencedBy = defineLink({
-  apiName: "iconReferencedBy",
+export const linkValidatedBy = defineLink({
+  apiName: "validatedBy",
   one: {
-    object: objIconAsset,
+    object: objChainDefinition,
     metadata: {
-      apiName: "referencingChains",
-      displayName: "referencingChains",
-      pluralDisplayName: "referencingChains",
+      apiName: "validationRecords",
+      displayName: "validationRecords",
+      pluralDisplayName: "validationRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objChainDefinition,
+    object: objChainValidationRecord,
     metadata: {
-      apiName: "iconAsset",
-      displayName: "iconAsset",
-      pluralDisplayName: "iconAsset",
+      apiName: "chainDefinition",
+      displayName: "chainDefinition",
+      pluralDisplayName: "chainDefinition",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "evmChainRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "evmChainRegistryGovernedRecords",
+      displayName: "evmChainRegistryGovernedRecords",
+      pluralDisplayName: "evmChainRegistryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objChainDefinition,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "evmChainRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "evmChainRegistryDomainItems",
+      displayName: "evmChainRegistryDomainItems",
+      pluralDisplayName: "evmChainRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objChainDefinition,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterChainDefinition = defineCreateObjectAction({
   objectType: objChainDefinition,
   apiName: "register-chain-definition",
   displayName: "Register Chain Definition",
-  description: "Create or update a chain definition record from a CAIP-2 JSON file in _data/chains.",
+  description: "Creates a new ChainDefinition object from a CAIP-2 encoded JSON file in the _data/chains directory.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -352,17 +465,17 @@ export const actionRegisterChainDefinition = defineCreateObjectAction({
   },
 });
 
-export const actionPromoteRpcEndpoint = defineCreateObjectAction({
-  objectType: objRpcEndpoint,
-  apiName: "promote-rpc-endpoint",
-  displayName: "Promote RPC Endpoint",
-  description: "Mark an RPC endpoint as the primary endpoint for its associated chain.",
+export const actionValidateChainIntegrity = defineCreateObjectAction({
+  objectType: objChainValidationRecord,
+  apiName: "validate-chain-integrity",
+  displayName: "Validate Chain Integrity",
+  description: "Runs schema and data validation against a ChainDefinition, producing a ChainValidationRecord with pass/fail status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    url: reqStr(),
-    providerName: reqStr(),
-    isPrimary: reqBool(),
+    isValid: reqBool(),
+    errorCount: reqInt(),
+    warningCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -371,11 +484,30 @@ export const actionPromoteRpcEndpoint = defineCreateObjectAction({
   },
 });
 
-export const actionDeprecateExplorer = defineCreateObjectAction({
-  objectType: objExplorerRecord,
-  apiName: "deprecate-explorer",
-  displayName: "Deprecate Explorer",
-  description: "Flag a block explorer as deprecated and no longer recommended for use.",
+export const actionPromoteChainToActive = defineCreateObjectAction({
+  objectType: objChainDefinition,
+  apiName: "promote-chain-to-active",
+  displayName: "Promote Chain to Active",
+  description: "Marks a ChainDefinition as active for downstream consumers by setting isTestnet to false and requiring a passing validation record.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    chainId: reqInt(),
+    networkId: reqInt(),
+    name: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeprecateExplorerIntegration = defineCreateObjectAction({
+  objectType: objExplorerIntegration,
+  apiName: "deprecate-explorer-integration",
+  displayName: "Deprecate Explorer Integration",
+  description: "Sets isActive to false on an ExplorerIntegration when the explorer is no longer operational.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -390,36 +522,17 @@ export const actionDeprecateExplorer = defineCreateObjectAction({
   },
 });
 
-export const actionEnableChainFeature = defineCreateObjectAction({
-  objectType: objChainFeature,
-  apiName: "enable-chain-feature",
-  displayName: "Enable Chain Feature",
-  description: "Activate an EIP feature flag on a chain definition.",
+export const actionUpdateNativeCurrencyDecimals = defineCreateObjectAction({
+  objectType: objNativeCurrency,
+  apiName: "update-native-currency-decimals",
+  displayName: "Update Native Currency Decimals",
+  description: "Modifies the decimals property on a NativeCurrency object when a chain undergoes a protocol upgrade.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    featureName: reqStr(),
-    isEnabled: reqBool(),
-    statusLabel: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUploadIconAsset = defineCreateObjectAction({
-  objectType: objIconAsset,
-  apiName: "upload-icon-asset",
-  displayName: "Upload Icon Asset",
-  description: "Register a new icon JSON file in _data/icons with IPFS reference and dimensions.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    iconName: reqStr(),
-    ipfsUrl: reqStr(),
-    width: reqInt(),
+    currencyName: reqStr(),
+    currencySymbol: reqStr(),
+    decimals: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

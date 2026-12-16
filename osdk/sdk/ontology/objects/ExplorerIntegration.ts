@@ -15,8 +15,9 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ExplorerRecord {
+export namespace ExplorerIntegration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,6 +26,9 @@ export namespace ExplorerRecord {
     | 'explorerName'
     | 'explorerUrl'
     | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'standard'
     | 'updatedAt'
     | 'validationDigest';
@@ -34,6 +38,12 @@ export namespace ExplorerRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +95,24 @@ export namespace ExplorerRecord {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Standard'
      */
     readonly standard: $PropType['string'] | undefined;
@@ -103,35 +131,35 @@ export namespace ExplorerRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ExplorerRecord, ExplorerRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ExplorerIntegration, ExplorerIntegration.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExplorerRecord.Props = keyof ExplorerRecord.Props,
-  > = $Osdk.Instance<ExplorerRecord, OPTIONS, K>;
+    K extends keyof ExplorerIntegration.Props = keyof ExplorerIntegration.Props,
+  > = $Osdk.Instance<ExplorerIntegration, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExplorerRecord.Props = keyof ExplorerRecord.Props,
+    K extends keyof ExplorerIntegration.Props = keyof ExplorerIntegration.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ExplorerRecord extends $ObjectTypeDefinition {
+export interface ExplorerIntegration extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ExplorerRecord';
+  apiName: 'ExplorerIntegration';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ExplorerRecord.ObjectSet;
-    props: ExplorerRecord.Props;
-    linksType: ExplorerRecord.Links;
-    strictProps: ExplorerRecord.StrictProps;
+    objectSet: ExplorerIntegration.ObjectSet;
+    props: ExplorerIntegration.Props;
+    linksType: ExplorerIntegration.Links;
+    strictProps: ExplorerIntegration.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'ExplorerRecord';
-    description: 'A block explorer entry associated with a chain, conforming to EIP-3091 standard.';
-    displayName: 'Block Explorer';
+    apiName: 'ExplorerIntegration';
+    description: 'A block explorer linked to a chain, conforming to EIP-3091 standards.';
+    displayName: 'Explorer Integration';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +167,10 @@ export interface ExplorerRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       chainDefinition: $ObjectMetadata.Link<ChainDefinition, false>;
@@ -151,6 +179,12 @@ export interface ExplorerRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +236,24 @@ export interface ExplorerRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Standard'
        */
       standard: $PropertyDef<'string', 'nullable', 'single'>;
@@ -218,7 +270,7 @@ export interface ExplorerRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ExplorerRecord';
+    rid: 'ri.ExplorerIntegration';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -226,13 +278,13 @@ export interface ExplorerRecord extends $ObjectTypeDefinition {
   };
 }
 
-export const ExplorerRecord = {
+export const ExplorerIntegration = {
   type: 'object',
-  apiName: 'ExplorerRecord',
+  apiName: 'ExplorerIntegration',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ExplorerRecord',
+    rid: 'ri.ExplorerIntegration',
   },
-} satisfies ExplorerRecord & { internalDoNotUseMetadata: { rid: string } } as ExplorerRecord;
+} satisfies ExplorerIntegration & { internalDoNotUseMetadata: { rid: string } } as ExplorerIntegration;

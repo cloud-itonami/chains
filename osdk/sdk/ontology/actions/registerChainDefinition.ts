@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerChainDefinition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chainId: {
       displayName: 'ChainId';
       multiplicity: false;
@@ -71,6 +77,18 @@ export namespace registerChainDefinition {
       nullable: false;
       type: 'integer';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     shortName: {
       displayName: 'ShortName';
       multiplicity: false;
@@ -92,9 +110,11 @@ export namespace registerChainDefinition {
   };
 
   /**
-   * Create or update a chain definition record from a CAIP-2 JSON file in _data/chains.
+   * Creates a new ChainDefinition object from a CAIP-2 encoded JSON file in the _data/chains directory.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chainId: ActionParam.PrimitiveType<'integer'>;
 
     readonly chainSymbol?: ActionParam.PrimitiveType<'string'> | null;
@@ -115,6 +135,10 @@ export namespace registerChainDefinition {
 
     readonly networkId: ActionParam.PrimitiveType<'integer'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly shortName?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -125,7 +149,7 @@ export namespace registerChainDefinition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a chain definition record from a CAIP-2 JSON file in _data/chains.
+     * Creates a new ChainDefinition object from a CAIP-2 encoded JSON file in the _data/chains directory.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerChainDefinition.Params,
@@ -140,12 +164,13 @@ export namespace registerChainDefinition {
 }
 
 /**
- * Create or update a chain definition record from a CAIP-2 JSON file in _data/chains.
+ * Creates a new ChainDefinition object from a CAIP-2 encoded JSON file in the _data/chains directory.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} chainId
  * @param {ActionParam.PrimitiveType<"string">} [chainSymbol]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
@@ -156,6 +181,8 @@ export namespace registerChainDefinition {
  * @param {ActionParam.PrimitiveType<"string">} [infoUrl]
  * @param {ActionParam.PrimitiveType<"string">} name
  * @param {ActionParam.PrimitiveType<"integer">} networkId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [shortName]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerChainDefinition {
 export interface registerChainDefinition extends ActionDefinition<registerChainDefinition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerChainDefinition';
-    description: 'Create or update a chain definition record from a CAIP-2 JSON file in _data/chains.';
+    description: 'Creates a new ChainDefinition object from a CAIP-2 encoded JSON file in the _data/chains directory.';
     displayName: 'Register Chain Definition';
     modifiedEntities: {
       ChainDefinition: {
